@@ -49,3 +49,4 @@ class SendDNSChangeTests(unittest.TestCase):
         )
         requests.post.return_value.raise_for_status.assert_called_once()
         self.script.log_success.assert_called_once()
+        self.assertIn("type: TXT", self.script.log_success.call_args.args[0])
