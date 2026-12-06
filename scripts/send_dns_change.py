@@ -47,4 +47,4 @@ class SendDNSChange(Script):
         }
         response = requests.post(webhook_url, json=payload, timeout=10)
         response.raise_for_status()
-        self.log_success(f"Delivered DNS record {data['id']} - ttl: {data['ttl']} - name: {data['name']} to the receiver.")
+        self.log_success(f"Delivered DNS record {data['id']} - ttl: {data['ttl']} - name: {data['name']} type: {data['type']} value: {data['value']} to the receiver.")
